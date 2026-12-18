@@ -193,7 +193,7 @@ dialog button { display: block; margin: 8px auto; min-height: 44px; padding: 0 2
 .page video { width: 100%; max-width: 340px; display: block; margin: 24px 0; }
 
 /* section 9 : bouton Contacter */
-.contacter { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.contacter { position: fixed; right: 16px; bottom: 49px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .contacter-panneau { display: flex; flex-direction: column; gap: 10px; }
 .contacter-panneau[hidden] { display: none; }
 .action {
