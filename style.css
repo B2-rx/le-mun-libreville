@@ -29,10 +29,7 @@
   --or: #d4b97e;
   --or-vif: #b8985a;
   --blanc: #f6f1e7;
-  color-scheme: dark;
-  --fond: #0f2a20;
 }
-
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
@@ -270,5 +267,4 @@ dialog button { display: block; margin: 8px auto; min-height: 44px; padding: 0 2
   .galerie { overflow-x: auto; }
   .piste { animation: none; }
   * { transition: none !important; }
-}
-*/
+}*/

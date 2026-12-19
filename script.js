@@ -3,8 +3,8 @@ const CONFIG = {
   telephone: "+241065100500",
   whatsapp: "241065100500",
   message: "Bonjour, je souhaite réserver une table chez MUN.",
-  // coordonnées GPS à fournir par le client : sans elles, la carte intégrée n'est pas affichée
-  carte: { lat: null, lon: null },
+  // coordonnées de MUN, relevées sur le lien Google Maps fourni
+  carte: { lat: 0.4237013, lon: 9.4268834 },
   horaires: { ouverture: 12, fermeture: 23 },
   // page Recrutement : passer actif à true pour afficher une annonce
   recrutement: {
@@ -14,8 +14,7 @@ const CONFIG = {
     texteInactif: "Nous ne recrutons pas pour le moment. Merci de votre intérêt pour MUN."
   }
 };
-//const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const reduit = false;
+const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // section 2 : bouton Contacter, injecté sur toutes les pages
 const lienWhatsApp = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.message);
@@ -132,17 +131,31 @@ if (statut) {
   statut.textContent = h >= ouverture && h < fermeture ? "Ouvert maintenant, jusqu'à " + fermeture + "h" : "Fermé, ouvre à " + ouverture + "h";
 }
 
-// section 8 : carte OpenStreetMap chargée au clic
+// section 8 : carte Google Maps chargée au clic, fermable
 const zoneCarte = document.querySelector("#carte");
 if (zoneCarte && CONFIG.carte.lat !== null) {
   const { lat, lon } = CONFIG.carte;
-  const d = 0.004;
   const b = document.createElement("button");
   b.className = "bouton";
   b.textContent = "Afficher la carte";
+  b.setAttribute("aria-expanded", "false");
+  let cadre = null;
   b.addEventListener("click", () => {
-    zoneCarte.insertAdjacentHTML("beforeend", `<iframe title="Carte OpenStreetMap, MUN" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${lon - d},${lat - d},${lon + d},${lat + d}&layer=mapnik&marker=${lat},${lon}"></iframe>`);
-    b.remove();
+    if (cadre) {
+      cadre.remove();
+      cadre = null;
+      b.textContent = "Afficher la carte";
+      b.setAttribute("aria-expanded", "false");
+      return;
+    }
+    cadre = document.createElement("iframe");
+    cadre.title = "Carte Google Maps, MUN";
+    cadre.loading = "lazy";
+    cadre.referrerPolicy = "no-referrer-when-downgrade";
+    cadre.src = `https://www.google.com/maps?q=${lat},${lon}&z=17&output=embed`;
+    zoneCarte.append(cadre);
+    b.textContent = "Fermer la carte";
+    b.setAttribute("aria-expanded", "true");
   });
   zoneCarte.append(b);
 }
